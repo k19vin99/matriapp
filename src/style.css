@@ -69,3 +69,20 @@
   .login-photo-banner { height: 165px; margin: 0 -20px 25px; border-radius: 21px 21px 0 0; }
   .invite-photo-banner { height: 205px; margin: 8px auto -48px; border-radius: 13px; }
 }
+
+
+/* Aviso de vestimenta y reproductor musical */
+.dress-code-note{display:flex;align-items:flex-start;gap:15px;margin:20px 0 18px;padding:19px 21px;border:1px solid #e9dfd2;border-radius:14px;background:linear-gradient(135deg,#fbf8f2,#fffdfa)}
+.dress-code-icon,.music-mark{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#f0e8dc;color:#927354}
+.dress-code-note h4{margin:5px 0 6px;font-family:'Playfair Display',serif;font-size:19px;font-weight:500;color:var(--ink)}
+.dress-code-note p{margin:0;color:#786e64;font-size:12px;line-height:1.75}
+.wedding-music{display:flex;align-items:center;gap:16px;margin:22px 0;padding:20px 23px;background:linear-gradient(115deg,#fffdfa,#f4eee5);border-color:#e8ddcf}
+.wedding-music .music-copy{flex:1;min-width:0}
+.wedding-music h2,.music-admin-card h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;margin:4px 0 2px;color:var(--ink)}
+.wedding-music p,.music-admin-card p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
+.wedding-music audio{display:block;width:100%;max-width:480px;height:38px}
+.music-heart{color:#b18e79;flex:0 0 auto}
+.music-admin-card{display:flex;align-items:flex-start;gap:15px;margin-top:20px}
+.music-admin-card>div:last-child{flex:1;min-width:0}
+.music-current{display:flex;align-items:center;gap:6px;color:#647b5b!important;font-weight:600}
+@media(max-width:720px){.dress-code-note{padding:16px;gap:11px}.wedding-music{align-items:flex-start;padding:17px;gap:11px}.wedding-music .music-mark,.music-admin-card .music-mark{width:36px;height:36px;flex-basis:36px}.wedding-music h2,.music-admin-card h2{font-size:19px}.music-admin-card{padding:16px}}

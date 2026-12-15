@@ -8,21 +8,52 @@ function fail(result) {
   return result.data;
 }
 
+
 export async function loadPublicContent() {
   const [settingsResult, storyResult, updatesResult] = await Promise.all([
-    supabase.from('wedding_settings').select('key,value').in('key', ['theme', 'dedications_enabled', 'photos']),
-    supabase.from('wedding_story').select('story_text,image_path').eq('id', true).maybeSingle(),
-    supabase.from('wedding_updates').select('*').order('created_at', { ascending: false }),
+    supabase
+      .from('wedding_settings')
+      .select('key,value')
+      .in('key', ['theme', 'dedications_enabled', 'photos', 'music']),
+
+    supabase
+      .from('wedding_story')
+      .select('story_text,image_path')
+      .eq('id', true)
+      .maybeSingle(),
+
+    supabase
+      .from('wedding_updates')
+      .select('*')
+      .order('created_at', { ascending: false }),
   ]);
+
   const settings = fail(settingsResult) || [];
   const story = fail(storyResult);
   const updates = fail(updatesResult) || [];
+
+  const settingsMap = Object.fromEntries(
+    settings.map(row => [row.key, row.value])
+  );
+
   return {
-    settings: Object.fromEntries(settings.map(row => [row.key, row.value])),
-    story: story || { story_text: '', image_path: null },
-    posts: updates.map(row => ({ id: row.id, title: row.title, body: row.body, audience: row.audience, date: row.created_at, image: row.image_path || '' })),
+    settings: settingsMap,
+    music: settingsMap.music || '',
+    story: story || {
+      story_text: '',
+      image_path: null,
+    },
+    posts: updates.map(row => ({
+      id: row.id,
+      title: row.title,
+      body: row.body,
+      audience: row.audience,
+      date: row.created_at,
+      image: row.image_path || '',
+    })),
   };
 }
+
 
 export async function loadAdminContent() {
   const [groupsR, guestsR, rulesR, accessR, rsvpsR, eventsR, tasksR, dedicationsR] = await Promise.all([
@@ -113,6 +144,19 @@ export async function uploadPublicAsset(file, folder = 'site') {
   const extension = (file.name?.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
   const path = `${folder}/${crypto.randomUUID()}.${extension}`;
   const result = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, { contentType: file.type || 'image/jpeg', upsert: false });
+  fail(result);
+  return supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+export async function uploadWeddingMusic(file) {
+  // Algunos navegadores etiquetan archivos .mpeg de audio como video/mpeg.
+  // Reempaquetamos los bytes como Blob audio/mpeg para enviar el MIME correcto.
+  const audioBlob = new Blob([file], { type: 'audio/mpeg' });
+  const path = `music/${crypto.randomUUID()}.mp3`;
+  const result = await supabase.storage.from(PHOTO_BUCKET).upload(path, audioBlob, {
+    contentType: 'audio/mpeg',
+    upsert: false,
+  });
   fail(result);
   return supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
 }
