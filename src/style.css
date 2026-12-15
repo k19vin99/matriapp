@@ -82,6 +82,13 @@
 .wedding-music p,.music-admin-card p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
 .wedding-music audio{display:block;width:100%;max-width:480px;height:38px}
 .music-heart{color:#b18e79;flex:0 0 auto}
+.music-autoplay-button{margin-top:12px;padding:9px 12px;font-size:11px}
+.invitation-gallery{margin:30px 0}
+.invitation-gallery .section-head{margin:0 0 15px}
+.invitation-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.invitation-gallery-grid figure{margin:0;overflow:hidden;border-radius:13px;background:#eee5da;border:1px solid #e8dfd4;box-shadow:0 8px 24px rgba(56,42,29,.08)}
+.invitation-gallery-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.invitation-gallery-grid figcaption{padding:9px 11px;color:#77695d;font-family:'Playfair Display',serif;font-size:12px;text-align:center;background:#fffdfa}
 .music-admin-card{display:flex;align-items:flex-start;gap:15px;margin-top:20px}
 .music-admin-card>div:last-child{flex:1;min-width:0}
 .music-current{display:flex;align-items:center;gap:6px;color:#647b5b!important;font-weight:600}
