@@ -30,7 +30,7 @@ function App(){
   gallery8:'https://images.unsplash.com/photo-1507504031003-b417219a0cf1?auto=format&fit=crop&w=900&q=85'
  };
  const [photos,setPhotos]=useState(defaultPhotos); const [musicUrl,setMusicUrl]=useState('');
- const inviteAudioRef=useRef(null); const [musicAutoplayBlocked,setMusicAutoplayBlocked]=useState(false);
+ const inviteAudioRef=useRef(null); const galleryTrackRefs=useRef([]); const [musicAutoplayBlocked,setMusicAutoplayBlocked]=useState(false); const [galleryActive,setGalleryActive]=useState([0,0]);
  useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
  const notify=(s)=>{setToast(s);setTimeout(()=>setToast(''),2500)};
  async function refreshPublicData(){
@@ -172,6 +172,19 @@ function App(){
   const promise=audio.play();
   if(promise)promise.then(()=>setMusicAutoplayBlocked(false)).catch(()=>setMusicAutoplayBlocked(true));
  }
+ function updateGalleryActive(groupIndex,track){
+  if(!track)return;
+  const maxScroll=Math.max(1,track.scrollWidth-track.clientWidth);
+  const active=Math.min(3,Math.max(0,Math.round(track.scrollLeft/maxScroll*3)));
+  setGalleryActive(current=>current[groupIndex]===active?current:current.map((value,index)=>index===groupIndex?active:value));
+ }
+ function scrollGalleryTo(groupIndex,photoIndex){
+  const track=galleryTrackRefs.current[groupIndex];
+  if(!track)return;
+  const maxScroll=Math.max(0,track.scrollWidth-track.clientWidth);
+  track.scrollTo({left:maxScroll*photoIndex/3,behavior:'smooth'});
+  setGalleryActive(current=>current.map((value,index)=>index===groupIndex?photoIndex:value));
+ }
  function copyLink(code){const url=location.origin+location.pathname+'?invite='+code;navigator.clipboard?.writeText(url);notify('Enlace de invitación copiado')}
  useEffect(()=>{const p=new URLSearchParams(location.search).get('invite');if(p)openInvite(p)},[]);
  useEffect(()=>{if(view!=='thanks')return;const timer=setTimeout(()=>{setActiveGroup(null);setQuery('');setView('lookup')},6000);return()=>clearTimeout(timer)},[view]);
@@ -227,7 +240,14 @@ function App(){
 </section>
  <section className="invitation-gallery" aria-labelledby="invitation-gallery-title">
   <div className="section-head"><div><span className="eyebrow">NUESTROS MOMENTOS</span><h2 id="invitation-gallery-title">Una historia en fotografías</h2></div></div>
-  <div className="invitation-gallery-grid">{galleryPhotoKeys.map((key,index)=><figure key={key}><img src={photos[key]} loading="lazy"/><figcaption>Momento {index+1}</figcaption></figure>)}</div>
+  {[0,4].map((start,groupIndex)=><div className="invitation-gallery-group" key={start}>
+   <div className="invitation-gallery-viewport">
+    <div className="invitation-gallery-track" ref={node=>{galleryTrackRefs.current[groupIndex]=node}} onScroll={e=>updateGalleryActive(groupIndex,e.currentTarget)} role="group" aria-label={`Galería de fotografías ${groupIndex+1}`}>
+     {galleryPhotoKeys.slice(start,start+4).map(key=><figure key={key}><img src={photos[key]} alt="Kevin y Damaris" loading="lazy"/></figure>)}
+    </div>
+   </div>
+   <div className="gallery-dots" role="group" aria-label={`Selecciona una foto del bloque ${groupIndex+1}`}>{[0,1,2,3].map(photoIndex=><button type="button" key={photoIndex} className={`gallery-dot ${galleryActive[groupIndex]===photoIndex?'active':''}`} aria-label={`Ir a la foto ${start+photoIndex+1}`} aria-current={galleryActive[groupIndex]===photoIndex?'true':undefined} onClick={()=>scrollGalleryTo(groupIndex,photoIndex)}/>)}</div>
+  </div>)}
  </section>
  <h3>Tu invitación</h3><div className="event-list">{group.events.map(ev=><div className="event-row" key={ev}><div className="event-icon"><CalendarDays/></div><div><b>{events[ev].name}</b><small>{ev==='civil'?'12:00 horas · Registro Civil La Granja, Combarbalá 536':'14:30 horas · El Cerrillo Parcela 210 Lote A2'}</small><a className="map-link" href={events[ev].url} target="_blank" rel="noreferrer"><MapPin size={14}/> Ver ubicación</a></div><span className="included">Incluido</span></div>)}</div><div className="guest-editor"><div className="guest-title"><div><span className="eyebrow">INVITADOS</span><h3>Esta invitación es para</h3></div><span className="count-label">{group.guests.length} {group.guests.length===1?'persona':'personas'}</span></div>{group.guests.map(p=><div className="guest-line" key={p.id}><div className="person-avatar">{p.name.charAt(0).toUpperCase()}</div><div className="person-info"><b>{p.name}</b><small>{p.kind==='titular'?'Invitado/a':p.kind==='child'?'Hijo/a':'Invitado/a'}</small></div></div>)}</div><aside className="dress-code-note"><div className="dress-code-icon"><Sparkles size={19}/></div><div><span className="eyebrow">CÓDIGO DE VESTIMENTA</span><h4>Vestimenta formal</h4><p>Queremos celebrar este día con un toque elegante. También tendremos piscina disponible en la parcela, así que puedes traer tu traje de baño y una toalla para disfrutarla.</p></div></aside>
  {!(group.guests.length>0&&group.guests.every(p=>p.access.every(ev=>p.rsvp?.[ev]&&p.rsvp[ev]!=='pending')))&&<div className="rsvp-box group-rsvp"><span className="eyebrow">CONFIRMACIÓN DE ASISTENCIA</span><h3>¿Nos acompañarás?</h3><p className="muted">Por favor, confirma una sola respuesta para esta invitación.</p><div className="group-rsvp-actions"><button className={group.guests.some(p=>Object.values(p.rsvp).includes('confirmed'))?'choice yes selected':'choice yes'} onClick={()=>respondToInvitation('confirmed')}><Check size={16}/> Confirmar asistencia</button><button className={group.guests.length&&group.guests.every(p=>Object.values(p.rsvp).length&&Object.values(p.rsvp).every(v=>v==='declined'))?'choice no selected':'choice no'} onClick={()=>respondToInvitation('declined')}><X size={16}/> No asistiré</button></div><p className="rsvp-current">{group.guests.every(p=>p.access.every(ev=>p.rsvp[ev]==='declined'))?'Has indicado que no asistirás.':group.guests.some(p=>p.access.some(ev=>p.rsvp[ev]==='confirmed'))?'¡Gracias! Tu asistencia está confirmada.':'Aún no has confirmado tu asistencia.'}</p></div>}<div className="thanks-note"><Heart size={17}/> Gracias por ser parte de nuestra historia.</div></div></section>}

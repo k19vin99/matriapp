@@ -85,10 +85,19 @@
 .music-autoplay-button{margin-top:12px;padding:9px 12px;font-size:11px}
 .invitation-gallery{margin:30px 0}
 .invitation-gallery .section-head{margin:0 0 15px}
-.invitation-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.invitation-gallery-grid figure{margin:0;overflow:hidden;border-radius:13px;background:#eee5da;border:1px solid #e8dfd4;box-shadow:0 8px 24px rgba(56,42,29,.08)}
-.invitation-gallery-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.invitation-gallery-grid figcaption{padding:9px 11px;color:#77695d;font-family:'Playfair Display',serif;font-size:12px;text-align:center;background:#fffdfa}
+.invitation-gallery-group{margin-bottom:18px}
+.gallery-dots{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 0 12px}
+.gallery-dot{width:14px;height:3px;padding:0;border:0;border-radius:999px;background:#d8cabb;cursor:pointer;transition:width .25s ease,height .25s ease,transform .25s ease,background .25s ease}
+.gallery-dot:hover{background:#b89a80}
+.gallery-dot.active{width:22px;height:4px;transform:translateY(-2px);background:#96785e}
+.gallery-dot:focus-visible{outline:2px solid #96785e;outline-offset:4px}
+.invitation-gallery-viewport{width:100%;overflow:hidden;border-radius:15px}
+.invitation-gallery-track{display:flex;width:100%;gap:0;overflow-x:auto;padding:0;margin:0;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.invitation-gallery-track::-webkit-scrollbar{display:none}
+.invitation-gallery-track figure{flex:0 0 100%;min-width:100%;margin:0;overflow:hidden;background:#eee5da;scroll-snap-align:start;scroll-snap-stop:always}
+.invitation-gallery-track img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.25,1)}
+.invitation-gallery-track figure:hover img{transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.invitation-gallery-track{scroll-behavior:auto}.invitation-gallery-track img{transition:none}.gallery-dot{transition:none}}
 .music-admin-card{display:flex;align-items:flex-start;gap:15px;margin-top:20px}
 .music-admin-card>div:last-child{flex:1;min-width:0}
 .music-current{display:flex;align-items:center;gap:6px;color:#647b5b!important;font-weight:600}
