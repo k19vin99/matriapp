@@ -152,7 +152,7 @@ drop policy if exists "Admins manage wedding story" on public.wedding_story;
 create policy "Admins manage wedding story" on public.wedding_story for all to authenticated using (public.is_wedding_admin()) with check (public.is_wedding_admin());
 
 drop policy if exists "Public read safe wedding settings" on public.wedding_settings;
-create policy "Public read safe wedding settings" on public.wedding_settings for select to anon, authenticated using (key in ('theme','dedications_enabled','photos'));
+create policy "Public read safe wedding settings" on public.wedding_settings for select to anon, authenticated using (key in ('theme','dedications_enabled','photos','music'));
 drop policy if exists "Admins manage wedding settings" on public.wedding_settings;
 create policy "Admins manage wedding settings" on public.wedding_settings for all to authenticated using (public.is_wedding_admin()) with check (public.is_wedding_admin());
 
@@ -169,7 +169,7 @@ end $$;
 
 -- Public bucket for website photography; writes are controlled by Storage RLS.
 insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
-values ('wedding-photos', 'wedding-photos', true, 12582912, array['image/jpeg','image/png','image/webp','image/avif'])
+values ('wedding-photos', 'wedding-photos', true, 20971520, array['image/jpeg','image/png','image/webp','image/avif','audio/mpeg'])
 on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "Public can view wedding photos" on storage.objects;

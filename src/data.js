@@ -152,13 +152,14 @@ export async function uploadWeddingMusic(file) {
   // Algunos navegadores etiquetan archivos .mpeg de audio como video/mpeg.
   // Reempaquetamos los bytes como Blob audio/mpeg para enviar el MIME correcto.
   const audioBlob = new Blob([file], { type: 'audio/mpeg' });
-  const path = `music/${crypto.randomUUID()}.mp3`;
+  const path = 'music/wedding.mp3';
   const result = await supabase.storage.from(PHOTO_BUCKET).upload(path, audioBlob, {
     contentType: 'audio/mpeg',
-    upsert: false,
+    upsert: true,
   });
   fail(result);
-  return supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
+  const publicUrl = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
+  return `${publicUrl}?v=${Date.now()}`;
 }
 
 export async function uploadDedicationDataUrl(dataUrl) {

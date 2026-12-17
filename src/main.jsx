@@ -30,7 +30,7 @@ function App(){
   gallery8:'https://images.unsplash.com/photo-1507504031003-b417219a0cf1?auto=format&fit=crop&w=900&q=85'
  };
  const [photos,setPhotos]=useState(defaultPhotos); const [musicUrl,setMusicUrl]=useState('');
- const inviteAudioRef=useRef(null); const galleryTrackRefs=useRef([]); const [musicAutoplayBlocked,setMusicAutoplayBlocked]=useState(false); const [galleryActive,setGalleryActive]=useState([0,0]);
+ const inviteAudioRef=useRef(null); const homeAudioRef=useRef(null); const galleryTrackRefs=useRef([]); const [musicAutoplayBlocked,setMusicAutoplayBlocked]=useState(false); const [galleryActive,setGalleryActive]=useState([0,0]);
  useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
  const notify=(s)=>{setToast(s);setTimeout(()=>setToast(''),2500)};
  async function refreshPublicData(){
@@ -172,6 +172,20 @@ function App(){
   const promise=audio.play();
   if(promise)promise.then(()=>setMusicAutoplayBlocked(false)).catch(()=>setMusicAutoplayBlocked(true));
  }
+ function setHomeMusicStart(){
+  const audio=homeAudioRef.current;
+  if(!audio)return;
+  const target=34;
+  if(Number.isFinite(audio.duration)&&audio.duration>target)audio.currentTime=target;
+  else if(Number.isFinite(audio.duration))audio.currentTime=Math.max(0,audio.duration-0.1);
+ }
+ function playHomeMusic(){
+  const audio=homeAudioRef.current;
+  if(!audio)return;
+  if(audio.currentTime===0)setHomeMusicStart();
+  const promise=audio.play();
+  if(promise)promise.then(()=>setMusicAutoplayBlocked(false)).catch(()=>setMusicAutoplayBlocked(true));
+ }
  function updateGalleryActive(groupIndex,track){
   if(!track)return;
   const maxScroll=Math.max(1,track.scrollWidth-track.clientWidth);
@@ -201,9 +215,21 @@ function App(){
     <span className="eyebrow">UNA CANCIÓN PARA COMPARTIR</span>
     <h2>Nuestra canción</h2>
     <p>Jóvenes eternamente</p>
-    <audio controls preload="none" src={musicUrl}>
+    <audio
+      key={musicUrl}
+      ref={homeAudioRef}
+      controls
+      autoPlay
+      playsInline
+      preload="auto"
+      src={musicUrl}
+      onLoadedMetadata={setHomeMusicStart}
+      onCanPlay={playHomeMusic}
+      onPlay={()=>setMusicAutoplayBlocked(false)}
+    >
       Tu navegador no permite reproducir este audio.
     </audio>
+    {musicAutoplayBlocked&&<button type="button" className="btn-light music-autoplay-button" onClick={playHomeMusic}><Music2 size={16}/> Activar sonido</button>}
   </div>
   <Heart className="music-heart" size={18}/>
 </section>
