@@ -102,3 +102,10 @@
 .music-admin-card>div:last-child{flex:1;min-width:0}
 .music-current{display:flex;align-items:center;gap:6px;color:#647b5b!important;font-weight:600}
 @media(max-width:720px){.dress-code-note{padding:16px;gap:11px}.wedding-music{align-items:flex-start;padding:17px;gap:11px}.wedding-music .music-mark,.music-admin-card .music-mark{width:36px;height:36px;flex-basis:36px}.wedding-music h2,.music-admin-card h2{font-size:19px}.music-admin-card{padding:16px}}
+
+/* Historia dentro de la invitación */
+.invitation-story{margin:34px 0}.invitation-story .section-head{margin:0 0 15px}
+.invitation-story-card{overflow:hidden;border:1px solid #e9dfd2;border-radius:15px;background:linear-gradient(135deg,#fbf8f2,#fffdfa)}
+.invitation-story-photo{display:block;width:100%;max-height:420px;object-fit:cover}
+.invitation-story-text{padding:22px 24px}.invitation-story-text p{margin:0 0 12px;color:#655d55;font-family:'Playfair Display',serif;font-size:15px;line-height:1.85;text-align:center}.invitation-story-text p:last-child{margin-bottom:0}
+@media(max-width:720px){.invitation-story{margin:28px 0}.invitation-story-photo{max-height:300px}.invitation-story-text{padding:18px 16px}.invitation-story-text p{font-size:14px;line-height:1.75}}
