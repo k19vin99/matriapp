@@ -109,3 +109,21 @@
 .invitation-story-photo{display:block;width:100%;max-height:420px;object-fit:cover}
 .invitation-story-text{padding:22px 24px}.invitation-story-text p{margin:0 0 12px;color:#655d55;font-family:'Playfair Display',serif;font-size:15px;line-height:1.85;text-align:center}.invitation-story-text p:last-child{margin-bottom:0}
 @media(max-width:720px){.invitation-story{margin:28px 0}.invitation-story-photo{max-height:300px}.invitation-story-text{padding:18px 16px}.invitation-story-text p{font-size:14px;line-height:1.75}}
+
+.invite-page{background:transparent}
+.invite-card{position:relative;z-index:1;background:rgba(255,253,250,.97);backdrop-filter:blur(7px)}
+.invitation-opening{text-align:center;padding:8px 0 12px}
+.invitation-opening h1{margin:22px 0 0;font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,48px);font-weight:500;line-height:1.15;color:var(--ink)}
+.invitation-opening p{max-width:650px;margin:18px auto 0;color:#6d6258;font-family:'Playfair Display',serif;font-size:clamp(17px,2.4vw,22px);line-height:1.7}
+.invitation-opening .eyebrow{display:block}
+.invitation-opening-photo{height:clamp(170px,26vw,280px);width:100%;margin:16px auto 24px;border-radius:14px;background-position:center 42%;box-shadow:0 10px 30px rgba(49,36,24,.14)}
+.invitation-story{margin:30px 0}
+.invitation-witnesses{margin:28px 0;padding:22px;border:1px solid #e8ddcf;border-radius:14px;background:linear-gradient(135deg,#fffdfa,#f4eee5);text-align:center}
+.invitation-witnesses p{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;color:#51483f;font-family:'Playfair Display',serif;font-size:18px}
+.invitation-witnesses p span{color:#aa9279}
+.invitation-countdowns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin:28px 0}
+.invitation-events{margin:32px 0}
+.invitation-events .section-head{margin:0 0 14px}
+.invitation-events .event-list{margin:0}
+.guest-editor{padding:20px;border:1px solid #e9dfd2;border-radius:14px;background:rgba(255,253,250,.82)}
+@media(max-width:720px){.invite-card{margin-top:8px;padding:20px 15px;border-radius:15px}}
